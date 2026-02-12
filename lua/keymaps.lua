@@ -21,6 +21,17 @@ keymap('n', '<Esc>', '<Esc>:noh<CR>', opts)
 keymap({ 'n', 'v' }, '<leader>ff', function() require('telescope.builtin').find_files() end, opts)
 keymap({ 'n', 'v' }, '<leader>fF', function() require('telescope.builtin').find_files({ hidden = true }) end, opts)
 
+-- find directories
+keymap('n', '<leader>fd', function()
+  require('telescope.builtin').find_files({
+    find_command = { 'fd', '--type', 'd', '--hidden', '--follow', '--exclude', '.git', '--max-depth', '3' },
+    prompt_title = 'Find Directories',
+  })
+end, opts)
+
+-- file explorer
+keymap('n', '<leader>n', '<cmd>e .<CR>', opts)
+
 -- terminal toggle
 local function toggle_terminal()
   for _, win in ipairs(vim.api.nvim_list_wins()) do
