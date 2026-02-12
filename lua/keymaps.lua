@@ -46,12 +46,12 @@ local function toggle_terminal()
   -- Reuse existing terminal buffer if it's still alive
   if _term_buf and vim.api.nvim_buf_is_valid(_term_buf) then
     vim.cmd('botright split')
-    vim.cmd('resize 12')
+    vim.cmd('resize 16')
     vim.api.nvim_win_set_buf(0, _term_buf)
     vim.cmd('startinsert')
   else
     vim.cmd('botright split')
-    vim.cmd('resize 12')
+    vim.cmd('resize 16')
     vim.cmd('terminal')
     _term_buf = vim.api.nvim_get_current_buf()
     vim.cmd('startinsert')
