@@ -32,21 +32,32 @@ end, opts)
 -- file explorer
 keymap('n', '<leader>n', '<cmd>e .<CR>', opts)
 
--- terminal toggle
+-- terminal toggle (C-t from any mode; session persists until manually :q)
+local _term_buf = nil
 local function toggle_terminal()
+  -- If a terminal window is visible, hide it
   for _, win in ipairs(vim.api.nvim_list_wins()) do
     local buf = vim.api.nvim_win_get_buf(win)
-    if vim.api.nvim_buf_get_option(buf, 'buftype') == 'terminal' then
-      vim.api.nvim_win_close(win, true)
+    if vim.bo[buf].buftype == 'terminal' then
+      vim.api.nvim_win_hide(win)
       return
     end
   end
-  vim.cmd('botright split')
-  vim.cmd('resize 12')
-  vim.cmd('terminal')
-  vim.cmd('startinsert')
+  -- Reuse existing terminal buffer if it's still alive
+  if _term_buf and vim.api.nvim_buf_is_valid(_term_buf) then
+    vim.cmd('botright split')
+    vim.cmd('resize 12')
+    vim.api.nvim_win_set_buf(0, _term_buf)
+    vim.cmd('startinsert')
+  else
+    vim.cmd('botright split')
+    vim.cmd('resize 12')
+    vim.cmd('terminal')
+    _term_buf = vim.api.nvim_get_current_buf()
+    vim.cmd('startinsert')
+  end
 end
-keymap({ 'n', 'v' }, '<leader>t', toggle_terminal, opts)
+keymap({ 'n', 'v', 't' }, '<C-`>', toggle_terminal, opts)
 
 -- diagnostics
 keymap({ 'n', 'v' }, '<leader>sp', function() require('telescope.builtin').diagnostics() end, opts)
