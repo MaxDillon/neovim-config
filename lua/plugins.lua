@@ -81,29 +81,41 @@ return {
     dependencies = { 'nvim-treesitter/nvim-treesitter' },
     config = function()
       require('nvim-treesitter-textobjects').setup({
-        select = {
-          lookahead = true,
-          keymaps = {
-            ['af'] = '@function.outer',
-            ['if'] = '@function.inner',
-            ['ac'] = '@class.outer',
-            ['ic'] = '@class.inner',
-            ['aa'] = '@parameter.outer',
-            ['ia'] = '@parameter.inner',
-          },
-        },
-        move = {
-          set_jumps = true,
-          goto_next_start = {
-            [']m'] = '@function.outer',
-            [']]'] = '@class.outer',
-          },
-          goto_previous_start = {
-            ['[m'] = '@function.outer',
-            ['[['] = '@class.outer',
-          },
-        },
+        select = { lookahead = true },
+        move = { set_jumps = true },
       })
+
+      local select_textobject = function(query)
+        return function()
+          require('nvim-treesitter-textobjects.select').select_textobject(query, 'textobjects')
+        end
+      end
+
+      local goto_next = function(query)
+        return function()
+          require('nvim-treesitter-textobjects.move').goto_next_start(query, 'textobjects')
+        end
+      end
+
+      local goto_prev = function(query)
+        return function()
+          require('nvim-treesitter-textobjects.move').goto_previous_start(query, 'textobjects')
+        end
+      end
+
+      -- Select textobjects
+      vim.keymap.set({ 'x', 'o' }, 'af', select_textobject('@function.outer'))
+      vim.keymap.set({ 'x', 'o' }, 'if', select_textobject('@function.inner'))
+      vim.keymap.set({ 'x', 'o' }, 'ac', select_textobject('@class.outer'))
+      vim.keymap.set({ 'x', 'o' }, 'ic', select_textobject('@class.inner'))
+      vim.keymap.set({ 'x', 'o' }, 'aa', select_textobject('@parameter.outer'))
+      vim.keymap.set({ 'x', 'o' }, 'ia', select_textobject('@parameter.inner'))
+
+      -- Move between textobjects
+      vim.keymap.set({ 'n', 'x', 'o' }, ']m', goto_next('@function.outer'))
+      vim.keymap.set({ 'n', 'x', 'o' }, ']]', goto_next('@class.outer'))
+      vim.keymap.set({ 'n', 'x', 'o' }, '[m', goto_prev('@function.outer'))
+      vim.keymap.set({ 'n', 'x', 'o' }, '[[', goto_prev('@class.outer'))
     end,
   },
   {
