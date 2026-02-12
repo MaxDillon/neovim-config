@@ -18,6 +18,21 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 
+-- :LspRestart command for built-in LSP (no lspconfig)
+vim.api.nvim_create_user_command('LspRestart', function()
+  local clients = vim.lsp.get_clients({ bufnr = 0 })
+  if #clients == 0 then
+    vim.notify('No LSP clients attached to this buffer', vim.log.levels.WARN)
+    return
+  end
+  for _, client in ipairs(clients) do
+    local name = client.name
+    vim.lsp.stop_client(client.id)
+    vim.notify('Restarting ' .. name .. '...')
+  end
+  vim.defer_fn(function() vim.cmd('edit') end, 500)
+end, { desc = 'Restart LSP clients attached to the current buffer' })
+
 -- LSP keymaps on attach (supplements Neovim 0.11 built-in defaults)
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('LspKeymaps', { clear = true }),
