@@ -12,13 +12,11 @@ if not vim.loop.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- Plugin setup
--- Defer plugin setup to profile-specific initializers
+require('options')
+require('keymaps')
+require('autocmds')
 
--- Route to profile
-local is_vscode = vim.g.vscode ~= nil
-if is_vscode then
-  require("profiles.vscode.init")
-else
-  require("profiles.neovim.init")
-end
+require('lazy').setup(require('plugins'))
+
+-- LSP (Python only)
+pcall(require, 'lsp')

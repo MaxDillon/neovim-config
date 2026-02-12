@@ -17,15 +17,9 @@ keymap('v', '>', '>gv', opts)
 keymap('v', 'P', '"_dP', opts)
 keymap('n', '<Esc>', '<Esc>:noh<CR>', opts)
 
--- ff via Telescope (fallback to Explore)
-keymap({ 'n', 'v' }, '<leader>ff', function()
-  local ok, builtin = pcall(require, 'telescope.builtin')
-  if ok then
-    builtin.find_files({ hidden = true })
-  else
-    vim.cmd('Explore')
-  end
-end, opts)
+-- find files
+keymap({ 'n', 'v' }, '<leader>ff', function() require('telescope.builtin').find_files() end, opts)
+keymap({ 'n', 'v' }, '<leader>fF', function() require('telescope.builtin').find_files({ hidden = true }) end, opts)
 
 -- terminal toggle
 local function toggle_terminal()
@@ -44,15 +38,7 @@ end
 keymap({ 'n', 'v' }, '<leader>t', toggle_terminal, opts)
 
 -- diagnostics
-keymap({ 'n', 'v' }, '<leader>sp', function()
-  local ok, builtin = pcall(require, 'telescope.builtin')
-  if ok then
-    builtin.diagnostics()
-  else
-    vim.diagnostic.setqflist()
-    vim.cmd('copen')
-  end
-end, opts)
+keymap({ 'n', 'v' }, '<leader>sp', function() require('telescope.builtin').diagnostics() end, opts)
 
 
 
