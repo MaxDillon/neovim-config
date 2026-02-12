@@ -30,7 +30,14 @@ keymap('n', '<leader>fd', function()
 end, opts)
 
 -- file explorer
-keymap('n', '<leader>n', '<cmd>e .<CR>', opts)
+keymap('n', '<leader>n', function()
+  local dir = vim.fn.expand('%:p:h')
+  if dir == '' or vim.fn.isdirectory(dir) == 0 then
+    dir = '.'
+  end
+  vim.cmd('edit ' .. vim.fn.fnameescape(dir))
+end, opts)
+keymap('n', '<leader>N', '<cmd>e .<CR>', opts)
 
 -- terminal toggle (C-t from any mode; session persists until manually :q)
 local _term_buf = nil
