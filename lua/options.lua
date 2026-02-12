@@ -13,4 +13,11 @@ vim.opt.smartcase = true
 vim.opt.updatetime = 250
 vim.opt.signcolumn = 'yes'
 
+-- Diagnostics
+vim.diagnostic.config({
+  virtual_text = true,
+  severity_sort = true,
+  update_in_insert = false,
+})
+
 

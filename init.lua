@@ -18,5 +18,16 @@ require('autocmds')
 
 require('lazy').setup(require('plugins'))
 
--- LSP (Python only)
-pcall(require, 'lsp')
+-- Enable LSP servers (each configured in lsp/<name>.lua)
+-- Servers whose binary isn't in PATH are silently skipped
+vim.lsp.enable({
+  'pyright',
+  'ts_ls',
+  'cssls',
+  'html',
+  'gopls',
+  'rust_analyzer',
+  'zls',
+  'marksman',
+  'jsonls',
+})
