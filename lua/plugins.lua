@@ -131,13 +131,13 @@ return {
     branch = 'main',
     lazy = false,
     build = ':TSUpdate',
-    opts = {
-      ensure_installed = {
-        'python', 'javascript', 'typescript', 'tsx', 'css', 'html',
-        'go', 'rust', 'zig', 'markdown', 'markdown_inline',
-        'lua', 'vim', 'vimdoc', 'json', 'yaml', 'toml',
-      },
-    },
+    config = function()
+      require('nvim-treesitter').install({
+          'python', 'javascript', 'typescript', 'tsx', 'css', 'html',
+          'go', 'rust', 'zig', 'markdown', 'markdown_inline',
+          'lua', 'vim', 'vimdoc', 'json', 'yaml', 'toml',
+      })
+    end
   },
   {
     'nvim-treesitter/nvim-treesitter-textobjects',
