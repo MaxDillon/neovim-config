@@ -18,6 +18,18 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 
+-- Treesitter highlighting (main branch requires manual vim.treesitter.start())
+vim.api.nvim_create_autocmd('FileType', {
+  group = vim.api.nvim_create_augroup('TreesitterHighlight', { clear = true }),
+  callback = function()
+    local buf = vim.api.nvim_get_current_buf()
+    local lang = vim.treesitter.language.get_lang(vim.bo[buf].filetype)
+    if lang and pcall(vim.treesitter.language.inspect, lang) then
+      vim.treesitter.start(buf, lang)
+    end
+  end,
+})
+
 -- :LspRestart command for built-in LSP (no lspconfig)
 vim.api.nvim_create_user_command('LspRestart', function()
   local clients = vim.lsp.get_clients({ bufnr = 0 })
