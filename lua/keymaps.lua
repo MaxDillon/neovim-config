@@ -21,6 +21,10 @@ keymap('n', '<Esc>', '<Esc>:noh<CR>', opts)
 keymap({ 'n', 'v' }, '<leader>ff', function() require('telescope.builtin').find_files() end, opts)
 keymap({ 'n', 'v' }, '<leader>fF', function() require('telescope.builtin').find_files({ hidden = true }) end, opts)
 
+-- Move to next function with a single key (e.g., Enter or a specific leader)
+keymap("n", "<Enter>", "]m", { remap = true, desc = "Jump to next function" })
+keymap("n", "<BS>", "[m", { remap = true, desc = "Jump to prev function" })
+
 -- find directories
 keymap('n', '<leader>fd', function()
   require('telescope.builtin').find_files({
