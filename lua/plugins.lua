@@ -41,10 +41,30 @@ return {
     end,
   },
   {
-    'stevearc/oil.nvim',
+    "stevearc/oil.nvim",
+    dependencies = {
+      "nvim-tree/nvim-web-devicons",
+      "refractalize/oil-git-status.nvim",
+    },
     config = function()
-      require('oil').setup()
+      require("oil").setup({
+        columns = {
+          "icon",
+        },
+        win_options = {
+          signcolumn = "yes:2",
+        },
+      })
     end,
+  },
+
+  {
+    "refractalize/oil-git-status.nvim",
+    dependencies = {
+      "stevearc/oil.nvim",
+    },
+
+    config = true,
   },
   {
     'lewis6991/gitsigns.nvim',
@@ -123,9 +143,9 @@ return {
     build = ':TSUpdate',
     config = function()
       require('nvim-treesitter').install({
-          'python', 'javascript', 'typescript', 'tsx', 'css', 'html',
-          'go', 'rust', 'zig', 'markdown', 'markdown_inline',
-          'lua', 'vim', 'vimdoc', 'json', 'yaml', 'toml',
+        'python', 'javascript', 'typescript', 'tsx', 'css', 'html',
+        'go', 'rust', 'zig', 'markdown', 'markdown_inline',
+        'lua', 'vim', 'vimdoc', 'json', 'yaml', 'toml',
       })
     end
   },
