@@ -193,11 +193,12 @@ return {
   },
   {
     'folke/which-key.nvim',
+    dependencies = { "nvim-tree/nvim-web-devicons" },
     event = 'VeryLazy',
     opts = {
       spec = {
         { '<leader>h', group = 'git hunks' },
-        { '<leader>e', group = 'harpoon' },
+        { '<leader>e', group = 'harpoon', icon = {icon = '󱡅', color = 'cyan'}},
         { '<leader>a', group = 'claude' },
         { '<leader>f', group = 'find' },
         { '<leader>t', group = 'toggle' },
