@@ -117,16 +117,6 @@ return {
     end,
   },
   {
-    'coder/claudecode.nvim',
-    dependencies = { 'folke/snacks.nvim' },
-    config = true,
-    keys = {
-      { '<leader>ac', '<cmd>ClaudeCode<cr>', desc = 'Toggle Claude' },
-      { '<leader>af', '<cmd>ClaudeCodeFocus<cr>', desc = 'Focus Claude' },
-      { '<leader>as', '<cmd>ClaudeCodeSend<cr>', mode = 'v', desc = 'Send to Claude' },
-    },
-  },
-  {
     'nvim-treesitter/nvim-treesitter',
     branch = 'main',
     lazy = false,
@@ -193,6 +183,8 @@ return {
         { '<leader>f', group = 'find' },
         { '<leader>t', group = 'toggle' },
         { '<leader>s', group = 'search/show' },
+        { '<leader>n', desc = 'navigate current' },
+        { '<leader>N', desc = 'navigate project' },
         { ']', group = 'next' },
         { '[', group = 'prev' },
 
@@ -206,6 +198,10 @@ return {
         { '<leader>7', hidden = true },
         { '<leader>8', hidden = true },
         { '<leader>9', hidden = true },
+
+        -- Hide copy and paste shortcuts
+        { '<leader>y', hidden = true },
+        { '<leader>p', hidden = true },
 
         -- Gitsigns keymaps (shown before plugin loads)
         { '<leader>hs', desc = 'Stage hunk' },
