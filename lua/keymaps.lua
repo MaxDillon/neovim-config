@@ -28,7 +28,7 @@ keymap("n", "<BS>", "[m", { remap = true, desc = "Jump to prev function" })
 -- find directories
 keymap('n', '<leader>fd', function()
   require('telescope.builtin').find_files({
-    find_command = { 'fd', '--type', 'd', '--hidden', '--follow', '--exclude', '.git', '--max-depth', '3' },
+    find_command = { 'fd', '--type', 'd', '--hidden', '--follow', '--exclude', '.git', '--max-depth', '4', '-X', 'eza', '-d', '-1', '--absolute' },
     prompt_title = 'Find Directories',
   })
 end, opts)
@@ -72,6 +72,3 @@ keymap({ 'n', 'v', 't' }, '<C-`>', toggle_terminal, opts)
 
 -- diagnostics
 keymap({ 'n', 'v' }, '<leader>sp', function() require('telescope.builtin').diagnostics() end, opts)
-
-
-
